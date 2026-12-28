@@ -1960,7 +1960,7 @@ class GiftHubApp {
       <div>
         <span class="eyebrow-pill">👤 Account &amp; Data Portability</span>
         <h2 style="font-family:var(--font-display);margin:0.6rem 0 0.2rem;">${escapeHtml(this.user.avatarEmoji)} ${escapeHtml(this.user.displayName)}</h2>
-        <p class="muted-text">@${escapeHtml(this.user.username)} · ${escapeHtml(this.user.email)}</p>
+        <p class="muted-text">@${escapeHtml(this.user.username)}${this.user.email ? ` · ${escapeHtml(this.user.email)}` : ''}</p>
 
         <div style="display:grid;gap:0.65rem;margin:1.3rem 0;">
           <button type="button" class="btn btn-glass btn-block" id="accEditProfileBtn">🧭 Edit Personal Holiday Details</button>

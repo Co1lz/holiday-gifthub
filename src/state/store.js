@@ -119,14 +119,14 @@ export async function signUpAccount({ displayName, username, email, password, av
   if (!cleanUsername || cleanUsername.length < 3) {
     throw new Error('Username must be at least 3 characters (letters, numbers, _).');
   }
-  if (!cleanEmail || !cleanEmail.includes('@')) {
-    throw new Error('Please enter a valid email address.');
+  if (cleanEmail && !cleanEmail.includes('@')) {
+    throw new Error('Please enter a valid email address or leave it blank.');
   }
   if (!password || password.length < 6) {
     throw new Error('Password must be at least 6 characters.');
   }
 
-  if (db.users.some((u) => u.email === cleanEmail)) {
+  if (cleanEmail && db.users.some((u) => u.email && u.email === cleanEmail)) {
     throw new Error('An account with this email already exists. Try signing in!');
   }
   if (db.users.some((u) => u.username === cleanUsername)) {
@@ -158,9 +158,12 @@ export async function signUpAccount({ displayName, username, email, password, av
 export async function signInAccount({ identifier, password }) {
   const db = loadDB();
   const cleanId = String(identifier || '').trim().toLowerCase().replace(/^@+/, '');
-  const user = db.users.find((u) => u.email === cleanId || u.username === cleanId);
+  if (!cleanId) {
+    throw new Error('Please enter your @username or email.');
+  }
+  const user = db.users.find((u) => u.username === cleanId || (u.email && u.email === cleanId));
   if (!user) {
-    throw new Error('No account found with that email or @username.');
+    throw new Error('No account found with that @username or email.');
   }
   const computed = await hashPassword(password || '', user.salt);
   if (computed !== user.passwordHash) {
