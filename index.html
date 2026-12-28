@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>GiftHub — Interactive Holiday Gift Hubs for Every Celebration</title>
+  <meta name="description" content="Create an account, enter your cultural, faith & personal milestone details to discover every holiday you celebrate, and build interactive 2.5D Gift Hubs where friends drop wrapped gifts that unlock at midnight." />
+  <meta name="theme-color" content="#0b0e1a" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" id="ambientBg" aria-hidden="true"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand-btn" id="brandHomeBtn" aria-label="GiftHub Home">
+        <img src="./icon.svg" alt="" class="brand-icon" width="36" height="36" />
+        <div class="brand-text">
+          <span class="brand-title">GiftHub</span>
+          <span class="brand-sub">Every Holiday · Locked Until Midnight</span>
+        </div>
+      </button>
+
+      <nav class="topnav" id="topNavLinks" aria-label="Main Navigation"></nav>
+
+      <div class="topbar-actions" id="topBarActions"></div>
+    </div>
+  </header>
+
+  <!-- Main Dynamic Application Container -->
+  <main class="app-main" id="appMain">
+    <!-- VIEW 1: LANDING HERO (Logged Out) -->
+    <section class="view-section" id="view-landing" hidden>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-pill">
+            <span>✨ Inspired by Abeto · Made for Every Celebration</span>
+          </div>
+          <h1 class="hero-heading">
+            Your interactive <span class="text-gold">Gift Hub</span> for every holiday you celebrate.
+          </h1>
+          <p class="hero-lead">
+            Create an account and enter your birthday, country, heritage, faith traditions, and life milestones. We automatically map out your personal year of holidays so you can decorate 2.5D Gift Hubs, share your link, and collect wrapped secret gifts that unlock at midnight.
+          </p>
+
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-gold btn-lg" id="heroSignupBtn">
+              <span>✨ Make Account &amp; Enter Details</span>
+            </button>
+            <button type="button" class="btn btn-glass btn-lg" id="heroSigninBtn">
+              <span>🔑 Sign In</span>
+            </button>
+            <button type="button" class="btn btn-outline btn-lg" id="heroDemoBtn" title="Explore immediately with a pre-filled multicultural account">
+              <span>⚡ Try Instant Demo</span>
+            </button>
+          </div>
+
+          <div class="hero-steps-grid">
+            <div class="mini-feature-card">
+              <span class="mini-feature-icon">🧭</span>
+              <div>
+                <h3>1. Enter Your Details</h3>
+                <p>Tell us your birthday, heritage, faith &amp; milestones to see which holidays belong on your calendar.</p>
+              </div>
+            </div>
+            <div class="mini-feature-card">
+              <span class="mini-feature-icon">🎨</span>
+              <div>
+                <h3>2. Decorate Gift Hubs</h3>
+                <p>Customize fir trees, Eid Fanous arches, Diwali diyas, menorahs, birthday cakes &amp; blossom trees.</p>
+              </div>
+            </div>
+            <div class="mini-feature-card">
+              <span class="mini-feature-icon">🔒</span>
+              <div>
+                <h3>3. Unwrap at Midnight</h3>
+                <p>Friends drop wrapped boxes &amp; notes via your link—strictly locked until 00:00 on the holiday!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stage-card">
+          <div class="hero-stage-header">
+            <span class="live-dot"></span>
+            <span id="heroStageTitle">🎄 Christmas Tree Hub Preview</span>
+            <span class="stage-lock-chip">🔒 Unlocks 00:00</span>
+          </div>
+          <div class="canvas-wrap hero-canvas-wrap">
+            <canvas id="heroPreviewCanvas"></canvas>
+          </div>
+          <div class="hero-switcher" id="heroHolidaySwitcher" aria-label="Preview different holiday Gift Hubs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ACCOUNT SIGN UP / SIGN IN -->
+    <section class="view-section" id="view-auth" hidden>
+      <div class="auth-card glass-panel">
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" id="tabSignupBtn" data-auth-tab="signup">✨ Create Account</button>
+          <button type="button" class="auth-tab" id="tabSigninBtn" data-auth-tab="signin">🔑 Sign In</button>
+        </div>
+
+        <!-- Sign Up Form -->
+        <form id="signupForm" class="auth-form">
+          <div class="auth-header">
+            <h2>Create your GiftHub account</h2>
+            <p>Next, you’ll enter your personal details so we can calculate every holiday you celebrate.</p>
+          </div>
+
+          <div class="field-group">
+            <label>Choose Your Avatar Emblem</label>
+            <div class="emoji-picker-row" id="signupAvatarPicker"></div>
+          </div>
+
+          <div class="field-row-2">
+            <div class="field-group">
+              <label for="signupName">Your Name</label>
+              <input type="text" id="signupName" required placeholder="e.g. Nadia Mansour" autocomplete="name" />
+            </div>
+            <div class="field-group">
+              <label for="signupUsername">Username (@handle)</label>
+              <input type="text" id="signupUsername" required placeholder="e.g. nadia_m" autocomplete="username" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="signupEmail">Email Address</label>
+            <input type="email" id="signupEmail" required placeholder="you@example.com" autocomplete="email" />
+          </div>
+
+          <div class="field-group">
+            <label for="signupPassword">Password (min 6 characters)</label>
+            <input type="password" id="signupPassword" required minlength="6" placeholder="Create a secure password" autocomplete="new-password" />
+          </div>
+
+          <div class="form-error" id="signupError" hidden></div>
+
+          <button type="submit" class="btn btn-gold btn-block btn-lg">
+            <span>Continue to Holiday Discovery Details →</span>
+          </button>
+        </form>
+
+        <!-- Sign In Form -->
+        <form id="signinForm" class="auth-form" hidden>
+          <div class="auth-header">
+            <h2>Welcome back to GiftHub</h2>
+            <p>Sign in to check your holiday countdowns and unwrap waiting gifts.</p>
+          </div>
+
+          <div class="field-group">
+            <label for="signinIdentifier">Email or @username</label>
+            <input type="text" id="signinIdentifier" required placeholder="you@example.com or @username" autocomplete="username" />
+          </div>
+
+          <div class="field-group">
+            <label for="signinPassword">Password</label>
+            <input type="password" id="signinPassword" required placeholder="Your password" autocomplete="current-password" />
+          </div>
+
+          <div class="form-error" id="signinError" hidden></div>
+
+          <button type="submit" class="btn btn-gold btn-block btn-lg">
+            <span>Sign In to My Holidays →</span>
+          </button>
+
+          <div class="saved-accounts-box" id="savedAccountsBox" hidden>
+            <span class="saved-accounts-label">Saved accounts on this browser (click to autofill):</span>
+            <div class="saved-accounts-list" id="savedAccountsList"></div>
+          </div>
+        </form>
+
+        <div class="auth-footer-demo">
+          <span>Want to see a populated account right away?</span>
+          <button type="button" class="btn-link" id="authDemoJumpBtn">⚡ Launch Instant Demo Account</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: 4-STEP PERSONAL DETAILS & HOLIDAY DISCOVERY WIZARD -->
+    <section class="view-section" id="view-wizard" hidden>
+      <div class="wizard-card glass-panel">
+        <div class="wizard-top">
+          <div>
+            <span class="eyebrow-pill">🧭 Personal Holiday Profile</span>
+            <h2 id="wizardHeading">Tell us about yourself to unlock your holidays</h2>
+            <p class="muted-text">We use these details to match cultural, religious, national, and personal celebrations you can build Gift Hubs for.</p>
+          </div>
+          <div class="wizard-step-pills" id="wizardStepPills"></div>
+        </div>
+
+        <div id="wizardStepContainer" class="wizard-body"></div>
+
+        <div class="wizard-live-preview" id="wizardLivePreview"></div>
+
+        <div class="wizard-footer">
+          <button type="button" class="btn btn-glass" id="wizardBackBtn">← Back</button>
+          <div class="wizard-footer-right">
+            <button type="button" class="btn btn-gold btn-lg" id="wizardNextBtn">Next Step →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: PERSONALIZED HOLIDAY DASHBOARD -->
+    <section class="view-section" id="view-dashboard" hidden>
+      <div id="dashboardProfileBanner" class="profile-banner glass-panel"></div>
+
+      <div class="dashboard-toolbar">
+        <div class="dash-tabs" id="dashboardTabs" role="tablist"></div>
+        <div class="dash-actions">
+          <button type="button" class="btn btn-glass btn-sm" id="dashImportDropBtn">📥 Import Friend's Gift Code</button>
+          <button type="button" class="btn btn-outline btn-sm" id="dashAddCustomHolidayBtn">➕ Custom Holiday</button>
+        </div>
+      </div>
+
+      <div id="dashboardContent"></div>
+    </section>
+
+    <!-- VIEW 5: GIFT HUB DECORATOR STUDIO -->
+    <section class="view-section" id="view-studio" hidden>
+      <div class="studio-header">
+        <button type="button" class="btn btn-glass btn-sm" id="studioBackBtn">← Back to Holidays</button>
+        <div class="studio-title-wrap">
+          <h2 id="studioPageTitle">Decorate Your Gift Hub</h2>
+          <span class="muted-text" id="studioHolidayMeta"></span>
+        </div>
+        <button type="button" class="btn btn-gold" id="studioSaveTopBtn">🚀 Save &amp; Open Gift Hub</button>
+      </div>
+
+      <div class="studio-grid">
+        <div class="studio-preview-col">
+          <div class="glass-panel studio-canvas-card">
+            <div class="hero-stage-header">
+              <span class="live-dot"></span>
+              <span id="studioLiveTitle">Live 2.5D Centerpiece Preview</span>
+              <span class="stage-lock-chip" id="studioUnlockChip">🔒 Midnight Lock</span>
+            </div>
+            <div class="canvas-wrap studio-canvas-wrap">
+              <canvas id="studioCanvas"></canvas>
+            </div>
+            <p class="canvas-caption">Preview includes sample gifts so you can see how wrapped parcels look around your centerpiece.</p>
+          </div>
+        </div>
+
+        <form id="studioForm" class="studio-controls-col glass-panel">
+          <div class="field-group">
+            <label for="studioHubTitle">Gift Hub Title</label>
+            <input type="text" id="studioHubTitle" required maxlength="60" placeholder="e.g. Nadia's Eid al-Fitr Gift Hub" />
+          </div>
+
+          <div class="field-group">
+            <label for="studioWelcomeNote">Welcome Note for Friends &amp; Family</label>
+            <textarea id="studioWelcomeNote" rows="2" maxlength="180" placeholder="Leave a wrapped gift or secret note for midnight!"></textarea>
+          </div>
+
+          <div class="field-group">
+            <label>Centerpiece Sculpture</label>
+            <div class="chip-grid" id="studioCenterpiecePicker"></div>
+          </div>
+
+          <div class="field-group">
+            <label>Color &amp; Material Style</label>
+            <div class="chip-grid" id="studioStylePicker"></div>
+          </div>
+
+          <div class="field-group">
+            <label>Backdrop Atmosphere</label>
+            <div class="chip-grid" id="studioBackdropPicker"></div>
+          </div>
+
+          <div class="field-group">
+            <label>Lights &amp; Flame Garland</label>
+            <div class="chip-grid" id="studioLightsPicker"></div>
+          </div>
+
+          <div class="field-row-2">
+            <div class="field-group">
+              <label>Topper Accent</label>
+              <div class="chip-grid compact" id="studioTopperPicker"></div>
+            </div>
+            <div class="field-group">
+              <label>Particle Weather</label>
+              <div class="chip-grid compact" id="studioWeatherPicker"></div>
+            </div>
+          </div>
+
+          <div class="wishlist-editor-box">
+            <div class="wishlist-editor-head">
+              <div>
+                <h4>✨ Optional Real-Gift Wishlist Hints</h4>
+                <p class="muted-text">Visiting friends can secretly reserve an item inside their wrapped gift without spoiling who claimed it until midnight!</p>
+              </div>
+            </div>
+            <div class="wishlist-add-row">
+              <input type="text" id="wishlistItemTitle" placeholder="e.g. Cozy Cashmere Scarf or Book" />
+              <select id="wishlistItemTier" aria-label="Price Tier">
+                <option value="$">$ Under $25</option>
+                <option value="$$" selected>$$ $25–$75</option>
+                <option value="$$$">$$$ $75+</option>
+              </select>
+              <button type="button" class="btn btn-glass btn-sm" id="wishlistAddBtn">+ Add</button>
+            </div>
+            <div id="studioWishlistItems" class="wishlist-items-list"></div>
+          </div>
+
+          <button type="submit" class="btn btn-gold btn-block btn-lg">
+            <span>🚀 Publish Gift Hub &amp; Get Share Link</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW 6: LIVE INTERACTIVE GIFT HUB STAGE (Owner & Guest Modes) -->
+    <section class="view-section" id="view-hub" hidden>
+      <div id="hubTopBar" class="hub-topbar"></div>
+
+      <div class="hub-layout-grid">
+        <div class="hub-stage-panel glass-panel">
+          <div class="hub-stage-banner" id="hubCountdownBanner"></div>
+          <div class="canvas-wrap hub-main-canvas-wrap">
+            <canvas id="hubLiveCanvas"></canvas>
+          </div>
+          <div class="hub-stage-footer" id="hubStageFooter"></div>
+        </div>
+
+        <aside class="hub-sidebar">
+          <div class="glass-panel hub-info-card" id="hubSidebarInfo"></div>
+          <div class="glass-panel hub-gifts-card" id="hubGiftsListCard"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL CONTAINER -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal-dialog glass-panel" id="modalDialog" role="dialog" aria-modal="true">
+      <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Close modal">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION STACK -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

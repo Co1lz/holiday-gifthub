@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1A1F3C"/>
+      <stop offset="100%" stop-color="#0D1021"/>
+    </linearGradient>
+    <linearGradient id="box" x1="30" y1="48" x2="98" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF6B7A"/>
+      <stop offset="100%" stop-color="#D9385A"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="40" y1="20" x2="88" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE07D"/>
+      <stop offset="100%" stop-color="#F59F00"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="30" fill="url(#bg)" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="3"/>
+  <circle cx="30" cy="28" r="3" fill="#FFE07D" opacity="0.85"/>
+  <circle cx="99" cy="25" r="2.5" fill="#74C0FC" opacity="0.85"/>
+  <circle cx="104" cy="48" r="2" fill="#FFE07D" opacity="0.7"/>
+  <path d="M64 16L67.2 24.8L76 28L67.2 31.2L64 40L60.8 31.2L52 28L60.8 24.8L64 16Z" fill="url(#gold)"/>
+  <path d="M64 48C56 36 41 35 41 44C41 50 53 51 64 48Z" fill="url(#gold)"/>
+  <path d="M64 48C72 36 87 35 87 44C87 50 75 51 64 48Z" fill="url(#gold)"/>
+  <rect x="30" y="58" width="68" height="46" rx="10" fill="url(#box)"/>
+  <rect x="26" y="47" width="76" height="15" rx="6" fill="#FF8592"/>
+  <rect x="57" y="47" width="14" height="57" fill="url(#gold)"/>
+  <rect x="30" y="74" width="68" height="11" fill="url(#gold)" opacity="0.92"/>
+</svg>

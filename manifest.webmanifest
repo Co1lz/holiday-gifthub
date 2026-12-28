@@ -1,0 +1,17 @@
+{
+  "name": "GiftHub — All-Holiday Interactive Gift Hubs",
+  "short_name": "GiftHub",
+  "description": "Discover every holiday you celebrate and create interactive 2.5D Gift Hubs where friends leave wrapped secret gifts that unlock at midnight.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b0e1a",
+  "theme_color": "#0b0e1a",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
